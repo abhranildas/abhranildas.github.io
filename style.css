@@ -155,6 +155,119 @@ body {
     transition: filter 0.5s;
 }
 
+/* A link that splits into its sub-links on hover (tap on touch screens; link-group.js) */
+.link-group {
+    --w: 4.6em;                 /* width of one link slot */
+    --w-open: 11em;             /* width when split */
+    --t: .9s;                   /* split / merge duration */
+    pointer-events: auto;       /* so the gap between the two icons keeps it open */
+    position: relative;
+    display: inline-block;
+    vertical-align: top;
+    width: var(--w);
+    margin: 1em .6em 0 .6em;
+    font-size: .8em;
+    transition: width var(--t) ease-in-out;
+}
+
+.link-group.open {
+    width: var(--w-open);
+}
+
+.link-group .link {
+    font-size: 1em;
+    margin: 0;
+    width: var(--w);
+}
+
+/* the parent ("writings"): in flow, so it sets the height. Splitting: it fades out over the
+   first half, revealing two blank circles that move apart. Merging: it fades back in at the end. */
+.link-group > .link:first-of-type {
+    position: relative;
+    z-index: 2;
+    transition: filter .5s ease-out, transform .5s ease-out, opacity calc(var(--t) * .4) calc(var(--t) * .6);
+}
+
+.link-group.open > .link:first-of-type {
+    opacity: 0;
+    pointer-events: none;
+    transition: filter .5s ease-out, transform .5s ease-out, opacity calc(var(--t) * .5);
+}
+
+/* sub-links sit at the two ends; they ignore the mouse until the split has finished
+   ('settled'), so the one under the pointer doesn't catch a hover lift mid-slide */
+.sublink {
+    position: absolute;
+    top: 0;
+    opacity: 0;
+    pointer-events: none !important;
+    transition: filter .5s ease-out, transform .5s ease-out, opacity 0s var(--t);
+}
+
+.sublink.left  { left: 0; }
+.sublink.right { right: 0; }
+
+.sublink .link-text {
+    opacity: 0;
+    transition: filter .5s, opacity .15s;
+}
+
+.link-group.open .sublink {
+    opacity: 1;
+    transition: filter .5s ease-out, transform .5s ease-out, opacity 0s;
+}
+
+/* While the circles overlap they are plain discs of the group colour with no white ring: a blank disc
+   covers each picture, and the ring is transparent. Once apart, pictures and rings fade in; merging
+   reverses this first. */
+.sublink::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: .275em;
+    width: 3.55em;              /* the picture (3.5em), plus a hair to hide its soft edge */
+    height: 3.55em;
+    margin-left: -1.775em;
+    border-radius: 50%;
+    background: var(--fill);
+    pointer-events: none;
+    transition: opacity calc(var(--t) * .3);
+}
+
+.sublink .icon-img {
+    border-color: transparent;
+    background-color: transparent;  /* no white showing through the clear ring or at the picture's edge */
+    transition: box-shadow .5s ease-out, border-color calc(var(--t) * .3);
+}
+
+.link-group.open .sublink::after {
+    opacity: 0;
+    transition: opacity calc(var(--t) * .35) calc(var(--t) * .5);
+}
+
+.link-group.open .sublink .icon-img {
+    border-color: white;
+    transition: box-shadow .5s ease-out, border-color calc(var(--t) * .35) calc(var(--t) * .5);
+}
+
+.link-group.open.settled .sublink {
+    pointer-events: auto !important;
+}
+
+.link-group.open .sublink .link-text {
+    opacity: 1;
+    transition: filter .5s, opacity .4s calc(var(--t) * .5);
+}
+
+/* while a group is split, it stays active and every other link goes inactive */
+#links:has(.link-group.open) .link {
+    filter: saturate(0%) contrast(60%) brightness(130%) blur(2px);
+}
+
+#links:has(.link-group.open) .link-group.open .sublink {
+    filter: none;
+}
+
 .glitch {
   position: absolute;
   opacity: 0;

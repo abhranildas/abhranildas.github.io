@@ -17,6 +17,7 @@
 	<link rel='stylesheet' href='style.css' type='text/css' media='all'>
 	<link rel='icon' href='images/icon.png' />
 	<script type='text/javascript' src='hover-colour.js'></script>
+	<script type='text/javascript' src='link-group.js'></script>
 
 </head>
 
@@ -56,38 +57,47 @@
 				</span>
 			</a>
 			<a class='link' style='color: #629f1a' onmouseover='hoverColour(this)' onmouseout='resetColour()'
-				href='https://blog.abhranil.net/' target='_blank'>
-				<img class='icon-img' src='images/blog.svg'>
-				<span class='link-text'>
-					blog
-				</span>
-			</a>
-			<a class='link' style='color: #c2d100' onmouseover='hoverColour(this)' onmouseout='resetColour()'
 				href='https://soundcloud.com/dj_nil_music' target='_blank'>
-				<img class='icon-img' src='images/music.svg'>
+				<img class='icon-img' src='images/music.png'>
 				<span class='link-text'>
 					music
 				</span>
 			</a>
-			<a class='link' style='color: #d69105' onmouseover='hoverColour(this)' onmouseout='resetColour()'
+			<div class='link-group' style='--fill: #fecc01'>
+				<a class='link' style='color: #d69105' onmouseover='hoverColour(this)' onmouseout='resetColour()'
+					href='https://blog.abhranil.net/' target='_blank' onclick='toggleGroup(event)'>
+					<img class='icon-img' src='images/writings.svg'>
+					<span class='link-text'>
+						writings
+					</span>
+				</a>
+				<a class='link sublink left' style='color: #d69105' onmouseover='hoverColour(this)' onmouseout='resetColour()'
+					href='https://www.amazon.com/dp/B0F8TWN5P2' target='_blank'>
+					<img class='icon-img' src='images/fall.png'>
+					<span class='link-text'>
+						The Fall
+					</span>
+				</a>
+				<a class='link sublink right' style='color: #d69105' onmouseover='hoverColour(this)' onmouseout='resetColour()'
+					href='https://blog.abhranil.net/' target='_blank'>
+					<img class='icon-img' src='images/blog.svg'>
+					<span class='link-text'>
+						blog
+					</span>
+				</a>
+			</div>
+			<a class='link' style='color: #fe7026' onmouseover='hoverColour(this)' onmouseout='resetColour()'
 				href='https://www.flickr.com/photos/abhranildas/' target='_blank'>
 				<img class='icon-img' src='images/photos.svg'>
 				<span class='link-text'>
 					photos
 				</span>
 			</a>
-			<a class='link' style='color: #fe7026' onmouseover='hoverColour(this)' onmouseout='resetColour()'
+			<a class='link' style='color: #fd5757' onmouseover='hoverColour(this)' onmouseout='resetColour()'
 				href='art/art.html' target='_blank'>
 				<img class='icon-img' src='images/art.svg'>
 				<span class='link-text'>
 					art
-				</span>
-			</a>
-			<a class='link' style='color: #fd5757' onmouseover='hoverColour(this)' onmouseout='resetColour()'
-				href='https://open.spotify.com/user/12124304252/playlists' target='_blank'>
-				<img class='icon-img' src='images/playlists.svg'>
-				<span class='link-text'>
-					playlists
 				</span>
 			</a>
 		</div>
