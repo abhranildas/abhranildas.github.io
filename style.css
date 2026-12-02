@@ -155,11 +155,13 @@ body {
     transition: filter 0.5s;
 }
 
-/* A link that splits into its sub-links on hover (tap on touch screens; link-group.js) */
+/* A link that splits into its sub-links on hover (tap on touch screens; link-group.js), making a
+   triangle centred on the row: one rises above the middle (.top), two drop and move apart (.left, .right) */
 .link-group {
     --w: 4.6em;                 /* width of one link slot */
-    --w-open: 11em;             /* width when split */
+    --w-open: 11.6em;           /* width when split */
     --t: .9s;                   /* split / merge duration */
+    --dy: 6.4em;                /* height of the triangle: top to bottom pair (clears the top one's labels) */
     pointer-events: auto;       /* so the gap between the two icons keeps it open */
     position: relative;
     display: inline-block;
@@ -172,6 +174,16 @@ body {
 
 .link-group.open {
     width: var(--w-open);
+}
+
+/* keeps the hover alive in the space the sub-links move into, above and below the row */
+.link-group.open::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--dy) * -2 / 3);
+    bottom: calc(var(--dy) / -3);
 }
 
 .link-group .link {
@@ -194,27 +206,39 @@ body {
     transition: filter .5s ease-out, transform .5s ease-out, opacity calc(var(--t) * .5);
 }
 
-/* sub-links sit at the two ends; they ignore the mouse until the split has finished
+/* sub-links: they ignore the mouse until the split has finished
    ('settled'), so the one under the pointer doesn't catch a hover lift mid-slide */
 .sublink {
     position: absolute;
     top: 0;
     opacity: 0;
     pointer-events: none !important;
-    transition: filter .5s ease-out, transform .5s ease-out, opacity 0s var(--t);
+    transition: filter .5s ease-out, transform .5s ease-out, top var(--t) ease-in-out, opacity 0s var(--t);
 }
 
-.sublink.left  { left: 0; }
-.sublink.right { right: 0; }
+.sublink.left   { left: 0; }
+.sublink.right  { right: 0; }
+.sublink.top    { left: calc(50% - var(--w) / 2); }
+
+/* the triangle's centre stays on the row: the top one rises by two thirds of its height,
+   the bottom pair drops by one third */
+.link-group.open .sublink {
+    top: calc(var(--dy) / 3);
+}
+
+.link-group.open .sublink.top {
+    top: calc(var(--dy) * -2 / 3);
+}
 
 .sublink .link-text {
+    white-space: nowrap;        /* labels may be wider than the icon slot ("Perspective") */
     opacity: 0;
     transition: filter .5s, opacity .15s;
 }
 
 .link-group.open .sublink {
     opacity: 1;
-    transition: filter .5s ease-out, transform .5s ease-out, opacity 0s;
+    transition: filter .5s ease-out, transform .5s ease-out, top var(--t) ease-in-out, opacity 0s;
 }
 
 /* While the circles overlap they are plain discs of the group colour with no white ring: a blank disc
@@ -252,6 +276,14 @@ body {
 
 .link-group.open.settled .sublink {
     pointer-events: auto !important;
+}
+
+/* small second line under a sub-link's label: what kind of thing it is (book, blog) */
+.link-kind {
+    display: block;
+    font-size: .6em;
+    line-height: 1.3;
+    letter-spacing: .05em;
 }
 
 .link-group.open .sublink .link-text {
