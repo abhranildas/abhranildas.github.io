@@ -1,9 +1,14 @@
 // A link-group (e.g. "writings") splits into its sub-links while the mouse is over it.
 // On touch screens (no hover) a tap toggles it instead, and tapping elsewhere or Esc merges it back.
 // 'settled' is added once the split has finished; only then do the sub-links take the mouse.
+// The page and photo take the group's colour for as long as it is open, wherever the mouse is inside it.
 function setOpen(g, open) {
     g.classList.toggle('open', open);
-    if (!open) g.classList.remove('settled');
+    if (open) hoverColour(g.querySelector('.link'));
+    else {
+        g.classList.remove('settled');
+        resetColour();
+    }
 }
 
 function toggleGroup(e) {
